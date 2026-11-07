@@ -53,11 +53,35 @@ My research interests cover (but are not limited to) the topics I list below:
 
 ## Research Vision
 
-As AI rapidly evolves to support agentic workloads, full-system optimization has become crucial to performance of rack-scale data center infrastructure. Traditional inference for chatbot applications assumed predictable I/O and short, fixed prompts. However, modern agentic workloads involve dynamic sequences, tool calling, and context windows expanding up to million tokens. Recent industry developments are driving tight synergy of compute, storage and networking infrastructure. For instance, NVIDIA’s Vera Rubin NVL72 uses a dedicated CMX storage tier, leveraging BlueField-4 DPUs to accelerate context memory storage. Meanwhile, AMD’s Helios rack-scale architecture uniquely leverages low-latency Ultra Accelerator Link over Ethernet (UALoE) open-standard for inter-GPU scale-up as an alternative to NVLink. From my observation, tight synergy is achieved through a holistic approach from the software stack down to the hardware: 
+Full-stack system optimization has become crucial to the performance of rack-scale data-center
+infrastructure as AI rapidly evolves to support agentic workloads. Traditional inference for chatbot
+applications assumed predictable I/O and short, fixed prompts. However, modern agentic workloads
+involve dynamic sequences, tool calling, and context windows expanding up to millions of tokens.
+Recent industry developments are driving tight synergy of compute, storage and networking
+infrastructure. For instance, NVIDIA’s CMX storage tier accelerates context memory storage for AI
+agents using BlueField-4 DPUs. Meanwhile, AMD’s Helios uniquely leverages the low-latency Ultra
+Accelerator Link over Ethernet (UALoE) open standard for inter-GPU scale-up as an alternative to
+NVLink. From my observation, tight synergy is achieved through a holistic approach from the software
+stack down to the hardware:
 
-- Optimizing CPU-GPU interconnects (e.g., NVLink C2C), topology-aware inter-GPU scale-up fabrics (e.g., NVLink, UALoE) and high-speed interface standards (e.g., PCIe and CXL).
-- Sustaining line-rate (e.g., 800 Gbps or more) “on-the-fly” data processing across scale-out network fabrics (e.g., Ethernet or InfiniBand) to handle RoCEv2, disaggregated storage traffic (e.g., KV cache for agentic long-term memory).
-- Developing system software that exposes fine-grained hardware control, allowing distributed inference serving to seamlessly orchestrate the underlying network and interconnect fabrics. 
+- Optimizing CPU-GPU interconnects (e.g., NVLink-C2C), inter-GPU scale-up fabrics (e.g., NVLink, UALoE) and high-speed interface standards (e.g., PCIe, CXL).
+- Sustaining line-rate for “on-the-fly” data processing across scale-out network fabrics (e.g., Ethernet/InfiniBand) to handle scale-out offloads (e.g., RoCEv2).
+- Developing system software that exposes fine-grained hardware control, allowing seamless orchestration of the underlying network and interconnect fabrics.
+
+### Initial Research Objective
+
+I intend to start pursuing research with these three questions:
+
+1. Why has **CXL** seen adoption in memory expansion but not in networking?
+2. When does **offloading collectives to DPUs** benefit GPUs, and how should it be designed such that GPUs can hand them off effectively?
+3. As DPUs integrate increasingly powerful CPUs, **what new roles could DPUs take on** beyond infrastructure management and KV-cache offloading?
+
+### Research Goals
+
+Pursuing these questions points toward two core goals: first, grounding my research in practical
+solutions that bridge academic exploration with real-world industry needs; and second, advancing
+**open hardware standards** to build robust infrastructure for the era of agentic AI and beyond —
+working toward tighter synergy across software and hardware.
 
 ## How These Fit Together
 

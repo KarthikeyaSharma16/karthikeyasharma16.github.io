@@ -63,11 +63,12 @@ TocOpen: true
 | | |
 | --- | --- |
 | **Coding** | C/C++, CUDA C, *Scripting* (Python, Bash, TCL), *RTL* (Verilog, SystemVerilog), High-Level Synthesis |
-| **Tools** | Vivado, Vitis HLS, ModelSim, Verdi, VCS |
+| **Tools** | Vivado, Vitis HLS, ModelSim, Questa Sim, Verdi, VCS |
 | **Agents** | Claude Code, OpenCode |
 | **Protocols** | AXI (AXI-MM, AXIS, AXI-Lite), QDMA, PCIe, RoCEv2 (RDMA), NVMe-over-RDMA |
 | **Interconnects** *(research interest)* | CXL, NVLink / NVLink-C2C, UALink |
 | **Libraries** | OpenMP, OpenMPI, NeMo Guardrails |
+| **Concepts** | RTL design, verification (UVM basics), CPU microarchitecture, interconnection networks, ASIC &amp; FPGA design flow, system optimizations for distributed ML, DPU and NIC architecture, compiler design (basics) |
 | **Coursework** | Advanced Computer Architecture, Hardware-Software Co-Design for ML Systems, Parallel Programming for FPGA, Advanced Programming Techniques, Machine Learning, VLSI Design, Microprocessors & Microcontrollers |
 
 ## Work Experience
@@ -87,7 +88,7 @@ TocOpen: true
   <div class="stint">
     <div class="stint-head">
       <span class="stint-name">System Architecture &amp; Implementation — Hardware Development</span>
-      <span class="stint-when">Jul 2025 – Jan 2026</span>
+      <span class="stint-when">Jul 2025 – Jul 2026</span>
     </div>
     <ul>
       <li>Served as core architect of Data Plane Studio (DPS) for the <a href="https://www.mangoboost.io/products/boostx/overview"><b>Mango BoostX 400G DPU</b></a>, enabling scalable reuse of a single hardware architecture across multiple use cases: RoCEv2, NVMe-over-RDMA, and NVMe-over-TCP Initiator.</li>
@@ -95,21 +96,20 @@ TocOpen: true
       <li>Developed an encrypted, IP-protected package for DPS to secure and obfuscate proprietary hardware designs, accelerating early-adopter onboarding by delivering high-performance demo examples and comprehensive user guides.</li>
       <li>Built scalable testbenches for demo examples using <b>cocotb</b>, featuring Python-based BFMs and custom test cases to empower users to independently validate design functionality in simulation.</li>
       <li>Built automation scripts to streamline DPU testing, and enhanced the CI/CD workflow for sanity testing — covering synthesis/implementation checks, functional verification, and network performance tests.</li>
-      <li>Extended the testing pipeline by authoring SKILLS.md definitions and configuring coding agents (OpenCode, Claude Code) to autonomously perform DPU validation runs alongside existing automation.</li>
+      <li>Built an end-to-end <b>agentic hardware development flow</b> for the DPU using Mango Alice and Data Plane Studio, addressing 5 key challenges that make agentic hardware development fundamentally different from its software counterpart.</li>
     </ul>
   </div>
 
   <div class="stint">
     <div class="stint-head">
       <span class="stint-name">Solution Architecture Group — Workload Analysis &amp; Performance Optimization</span>
-      <span class="stint-when">Feb 2026 – Present</span>
+      <span class="stint-when">Jul 2026 – Present</span>
     </div>
     <ul>
-      <li>Investigated state-of-the-art rack-scale AI infrastructure, software stacks (NVAIE, AMD AI), and microservices (e.g., guardrails) to evaluate existing deployment methodologies, assessing how on-the-fly DPU processing can optimize system workloads.</li>
-      <li>Profiled execution traces of coding-agent sessions (Claude Code, OpenCode) to characterize agentic workflows, identifying <b>high-frequency tool-call volumes</b> as a primary overhead for the CPU.</li>
-      <li>Developed a LangChain-based agentic flow integrated with NeMo Guardrails, serving models with vLLM (1 primary LLM, 2 guardrail models) across 3 servers to benchmark latency overhead and throughput degradation.</li>
-      <li>Engineered a sandboxed testing environment and an AI benchmarker to securely execute coding agents and evaluate the performance of inference frameworks (e.g., vLLM, llama.cpp).</li>
-      <li>Evaluated additional use cases for expanding DPUs in scale-out system architectures: NVMe-over-RDMA for storage disaggregation (KV-cache offloading), KV-cache compression, and accelerating guardrails on DPUs.</li>
+      <li>Surveyed state-of-the-art rack-scale AI infrastructure (e.g., NVIDIA DGX, HGX, STX, AMD Helios) to evaluate deployment methodologies and analyze how evolving software demands drive hardware requirements.</li>
+      <li>Defined the scope of the <a href="https://www.mangoboost.io/products/alphonso"><b>Mango Alphonso GPU server</b></a>, leading background research on enterprise AI applications (e.g., IBM watsonx Orchestrate), AI infrastructure software (e.g., NVAIE, AMD AI stack), and agent safety solutions (guardrails, sandboxing) to identify essential features aligned with hardware evolution.</li>
+      <li>Engineered a fully containerized sandbox that strictly isolates coding agents (e.g., Claude Code, OpenCode with a vLLM engine) to characterize agentic coding workloads, profiling execution traces to analyze <b>high-frequency tool calls</b> and KV-cache token reuse across multi-turn sessions.</li>
+      <li>Evaluated how on-the-fly DPU processing can optimize system workloads: NVMe-over-RDMA for storage disaggregation (KV-cache offloading), KV-cache compression, and collective communication acceleration.</li>
     </ul>
   </div>
 </div>
@@ -211,6 +211,25 @@ TocOpen: true
 
 </div>
 
+## Conference Presentations
+
+<div class="entry-list">
+
+<div class="entry-card">
+  <div class="entry-top">
+    <span class="entry-title">FCCM 2026 — Demo Night</span>
+    <span class="entry-when">2026</span>
+  </div>
+  <div class="entry-sub">
+    <a class="pill" href="https://drive.google.com/file/d/1b-T073HCLh9jJZc4-zHXGNjnOO0XvNGJ/view?usp=drive_link">Slides &#8599;</a>
+  </div>
+  <ul>
+    <li>Represented MangoBoost with a live demonstration of the BoostX DPU and Data Plane Studio (DPS), covering host MMIO control, QDMA-based bulk data transfer with on-board processing, and a packet counter implemented in both RTL and HLS.</li>
+  </ul>
+</div>
+
+</div>
+
 ## Academic Achievements
 
 - Secured 5th academic position throughout B.Tech, awarded by the Department of ECE, SRM University, May 2023.
@@ -222,12 +241,12 @@ TocOpen: true
 <div class="pub-list">
 
 <div class="pub">
-  <div class="pub-year">Aug 2026 (accepted)</div>
+  <div class="pub-year">Sep 2026</div>
   <div>
-    <div class="pub-title"> Embedded System Integration of a Resonant MEMS Gas Sensor </div>
+    <div class="pub-title">Embedded System Integration of a Resonant MEMS Gas Sensor</div>
     <div class="pub-meta">
-      Hongyu Guo, Biya Haile, <span class="me">Karthikeya Sharma</span>, Wendell Hom, Durga Gajula, Brandon Casper, Callie Hao, Luke Beardslee<br>
-      <span class="venue">IEEE Sensors Journal</span> </a>
+      H. Guo, B. D. Haile, <span class="me">K. Sharma</span>, W. Hom, D. Gajula, S. Schwartz, B. M. Casper, C. Hao, L. A. Beardslee<br>
+      <span class="venue">IEEE Sensors Journal</span> · early access · <a href="https://doi.org/10.1109/JSEN.2026.3733603">doi:10.1109/JSEN.2026.3733603</a>
     </div>
   </div>
 </div>

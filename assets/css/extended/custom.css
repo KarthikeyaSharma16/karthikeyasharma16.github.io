@@ -5,6 +5,12 @@
   --serif: "Source Serif 4", Georgia, Cambria, "Times New Roman", serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --content-width: 780px;
+  --accent: #2A6DB0;
+}
+
+/* The key blue needs a touch more lift to read against the dark surface. */
+.dark {
+  --accent: #5B9BD8;
 }
 
 body {
@@ -38,7 +44,21 @@ h1, h2, h3, h4, h5, h6,
   padding-bottom: 0.3em;
   border-bottom: 1px solid var(--border);
 }
-.post-content h3 { margin-top: 1.8em; }
+.post-content h3 {
+  margin-top: 1.8em;
+  margin-bottom: 0.7em;
+}
+
+/* A short accent rule under subsection headings, fading out to the right. */
+.post-content h3::after {
+  content: "";
+  display: block;
+  width: 2.25rem;
+  height: 2px;
+  margin-top: 0.4em;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 15%, transparent));
+}
 
 code, kbd, pre, .highlight pre code {
   font-family: var(--mono);

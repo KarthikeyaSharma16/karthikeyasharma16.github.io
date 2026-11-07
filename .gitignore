@@ -8,4 +8,4 @@ resources/
 # repo (the booth PNG alone is 33MB) or publish anything not meant to be public.
 assets/img/*
 !assets/img/profile.jpg
-assets/*.pdf
+assets/*/*.pdf
