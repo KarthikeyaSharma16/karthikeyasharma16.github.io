@@ -87,29 +87,30 @@ TocOpen: true
 
   <div class="stint">
     <div class="stint-head">
-      <span class="stint-name">System Architecture &amp; Implementation — Hardware Development</span>
-      <span class="stint-when">Jul 2025 – Jul 2026</span>
+      <span class="stint-name">System Architecture &amp; Implementation Team — Hardware Development</span>
+      <span class="stint-when">Jul 2025 – Aug 2026</span>
     </div>
     <ul>
-      <li>Served as core architect of Data Plane Studio (DPS) for the <a href="https://www.mangoboost.io/products/boostx/overview"><b>Mango BoostX 400G DPU</b></a>, enabling scalable reuse of a single hardware architecture across multiple use cases: RoCEv2, NVMe-over-RDMA, and NVMe-over-TCP Initiator.</li>
-      <li>Contributed to <b>PCIe and DMA</b>-centric feature development, resolving critical functional, timing, and performance bottlenecks — including root-causing DMA transaction stalls to NUMA topology and stabilizing the reset-tree architecture — to ensure delivery of DPS for alpha-verified milestones.</li>
-      <li>Developed an encrypted, IP-protected package for DPS to secure and obfuscate proprietary hardware designs, accelerating early-adopter onboarding by delivering high-performance demo examples and comprehensive user guides.</li>
-      <li>Built scalable testbenches for demo examples using <b>cocotb</b>, featuring Python-based BFMs and custom test cases to empower users to independently validate design functionality in simulation.</li>
-      <li>Built automation scripts to streamline DPU testing, and enhanced the CI/CD workflow for sanity testing — covering synthesis/implementation checks, functional verification, and network performance tests.</li>
-      <li>Built an end-to-end <b>agentic hardware development flow</b> for the DPU using Mango Alice and Data Plane Studio, addressing 5 key challenges that make agentic hardware development fundamentally different from its software counterpart.</li>
+      <li>Core architect of the <a href="https://www.mangoboost.io/products/boostx/overview"><b>Mango BoostX 400G DPU</b></a> shell architecture <b>(patent filed)</b>, reused across RoCEv2 and NVMe-over-RDMA and extended for network virtualization.</li>
+      <li>Owned the shell's <b>DMA data-path IPs</b>, AMD Versal Programmable NoC for routing, the host–card management channel IP, and the reset tree architecture.</li>
+      <li>Reduced <b>TNS by 49%</b> through Vivado place-and-route strategy exploration and control/datapath pipelining, alongside resource optimization. Isolated RoCEv2 stalls to host NUMA topology by benchmarking the shell's DMA datapath.</li>
+      <li>Built high-performance reference designs (e.g., DMA ring buffer, non-blocking parity filter) with <b>cocotb</b> Python BFMs, backed by robust GitHub CI covering synthesis, functional and performance tests.</li>
+      <li>Coordinated production sign-off with DV and driver teams, contributing DV sanity tests and comprehensive design documentation, establishing a documentation template adopted as the team standard.</li>
+      <li>Presented the BoostX DPU for <a href="https://drive.google.com/file/d/1b-T073HCLh9jJZc4-zHXGNjnOO0XvNGJ/view?usp=sharing"><b>academic pre-release at FCCM'26</b></a>.</li>
+      <li>Built an end-to-end <b>agentic development flow</b> for the DPU with Mango Alice and Data Plane Studio, addressing 5 challenges that set agentic hardware design apart from software.</li>
     </ul>
   </div>
 
   <div class="stint">
     <div class="stint-head">
-      <span class="stint-name">Solution Architecture Group — Workload Analysis &amp; Performance Optimization</span>
-      <span class="stint-when">Jul 2026 – Present</span>
+      <span class="stint-name">AI Pods Group — Storage &amp; AI Systems Architecture</span>
+      <span class="stint-when">Sep 2026 – Present</span>
     </div>
     <ul>
-      <li>Surveyed state-of-the-art rack-scale AI infrastructure (e.g., NVIDIA DGX, HGX, STX, AMD Helios) to evaluate deployment methodologies and analyze how evolving software demands drive hardware requirements.</li>
-      <li>Defined the scope of the <a href="https://www.mangoboost.io/products/alphonso"><b>Mango Alphonso GPU server</b></a>, leading background research on enterprise AI applications (e.g., IBM watsonx Orchestrate), AI infrastructure software (e.g., NVAIE, AMD AI stack), and agent safety solutions (guardrails, sandboxing) to identify essential features aligned with hardware evolution.</li>
-      <li>Engineered a fully containerized sandbox that strictly isolates coding agents (e.g., Claude Code, OpenCode with a vLLM engine) to characterize agentic coding workloads, profiling execution traces to analyze <b>high-frequency tool calls</b> and KV-cache token reuse across multi-turn sessions.</li>
-      <li>Evaluated how on-the-fly DPU processing can optimize system workloads: NVMe-over-RDMA for storage disaggregation (KV-cache offloading), KV-cache compression, and collective communication acceleration.</li>
+      <li>Co-developed <b>NVMe-over-RDMA (NVMe-oF) IP</b> for an NVMe-based HDD storage server, demonstrated at SC'26.</li>
+      <li>Evaluated on-the-fly DPU processing for KV-cache compression and collective-communication acceleration.</li>
+      <li>Led competitive analysis of rack-scale AI systems (e.g., NVIDIA DGX and STX, AMD Helios), mapping workload-driven design trends and DPU use cases (e.g., BlueField-4 KV-cache I/O) into a baseline reference rack for AI inference.</li>
+      <li>Modeled 5-year TCO for <a href="https://www.mangoboost.io/products/alphonso"><b>Mango Alphonso</b></a> servers ($/GPU-hour, tokens/$) to identify which network datapath and AI infrastructure software (e.g., LLMBoost) optimizations improve TCO for LLM serving and agentic workloads.</li>
     </ul>
   </div>
 </div>
@@ -129,24 +130,23 @@ TocOpen: true
     <a class="pill" href="https://arxiv.org/abs/2505.14657">Paper ↗</a>
   </div>
   <ul>
-    <li>Built Cryptonite, an HLS-based design-space-exploration toolchain that compiles formally verified straight-line C from Fiat-Cryptography into <b>hundreds of correct-by-design Pareto-optimal</b> designs for elliptic-curve primitives.</li>
-    <li>Designed an <b>analytical QoR estimator</b> that predicts latency/DSP usage during pre-synthesis, making exhaustive pragma exploration tractable.</li>
-    <li>Achieved <b>89% lower resource usage</b> and <b>54% lower latency</b> compared to the straight-line code baseline.</li>
+    <li>Built an HLS design-space-exploration toolchain that compiles formally verified Fiat-Cryptography C into <b>hundreds of correct-by-design Pareto-optimal</b> elliptic-curve accelerators.</li>
+    <li>Designed an <b>analytical pre-synthesis QoR estimator</b> for latency and DSP usage, achieving <b>89% lower resources</b> and <b>54% lower latency</b> than the straight-line baseline.</li>
   </ul>
 </div>
 
 <div class="entry-card">
   <div class="entry-top">
-    <span class="entry-title">APEX: Automated Platform for Exploring Collective Communication Systems</span>
+    <span class="entry-title">APEX: Automated Platform for Exploring Collective Communication</span>
     <span class="entry-when">Apr 2024 – Dec 2024</span>
   </div>
   <div class="entry-sub">
     <a class="pill" href="https://github.com/davendramaharaj1/apex_tacos">Code ↗</a>
   </div>
   <ul>
-    <li>Prototyped <b>APEX</b>, an automated toolchain for analyzing network configurations and collective algorithms for ML workloads via design space exploration, revealing 64% of the workload to be bandwidth- and topology-dependent.</li>
-    <li>Streamlined collective algorithm synthesis by translating TACOS outputs to MSCCLang IR and Chakra Execution Traces, bypassing ASTRA-Sim's system layer and reducing engineering effort by <b>10×</b>.</li>
-    <li>Enabled heterogeneous topology translation and an interactive visualizer for analysis of GPU network collective flows and patterns for congestion and switch modeling.</li>
+    <li>Built an execution-trace-driven DSE toolchain for collective communication across link bandwidth, latency and message size, showing 64% of ML workloads are bandwidth- and topology-dependent.</li>
+    <li>Added network contention modeling on a 2D-mesh baseline, fixing a load-independent link-latency gap to expose localized bottlenecks under uneven collectives.</li>
+    <li>Translated TACOS outputs to MSCCLang IR and Chakra traces, bypassing ASTRA-Sim's system layer to cut engineering effort <b>10×</b>.</li>
   </ul>
 </div>
 
